@@ -1,5 +1,5 @@
-// Scalp stocks bot b290: a long sleeve carries the session while a small
-// NVDAX momentum scalp and a tiny SPYX pacer add trade count around it.
+// Scalp stocks bot b290, revised: a long sleeve carries the session while
+// a small NVDAX momentum scalp and a tiny SPYX pacer add trades around it.
 import { runBars } from './vendor/makefun-bars.ts';
 import type { BarsState, Batch, OrderInput } from './vendor/makefun-bars.ts';
 
@@ -47,7 +47,7 @@ let scalpSellPending = false;
 let pacerHolding = false;
 let pacerPending = false;
 
-function smallerOf(a: bigint, b: bigint): bigint {
+function lesserAmount(a: bigint, b: bigint): bigint {
   return a < b ? a : b;
 }
 
@@ -56,8 +56,8 @@ function smallerOf(a: bigint, b: bigint): bigint {
 function cappedBuy(state: BarsState, symbol: string, desired: bigint): bigint {
   const roomCap = (state.weightRoom(symbol) * 97n) / 100n;
   const cashCap = state.cash - RESERVE - plannedSpend;
-  let amount = smallerOf(desired, roomCap);
-  amount = smallerOf(amount, cashCap);
+  let amount = lesserAmount(desired, roomCap);
+  amount = lesserAmount(amount, cashCap);
   return amount > 0n ? amount : 0n;
 }
 
